@@ -12,6 +12,26 @@ SURFnet:
 - XML DSig / Enc helpers (never having to touch signature verification for instance)
 - Ideally: a large amount of configuration freedom (preferably using Dependency Injection or a similar technique).
 
+# Subclassing IdP or SP objects
+
+```php
+    // Class implementation
+    class MyIdP extends BasicIdP {
+
+        protected function processAuthnRequest(..._AuthnRequest $request) {
+            $response = $this->buildSimpleAuthnResponse($request);
+            // Add our response data here. Then send it:
+            $this->sendAuthnResponse($response);
+        }
+
+        // Other functions to process other message types.
+    }
+
+    // Some PHP handler script somewhere.
+    $idp = new MyIdP();
+    $idp->processMessage();
+```
+
 # Rewrite
 Proposed by: Olav Morken, UNINETT
 Resolution: 
