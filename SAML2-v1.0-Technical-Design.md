@@ -5,9 +5,11 @@ Participants:
 
 # Coding Standard: PSR-0, PSR-1, PSR-2.
 Proposed by: BB
+
 Resolution: Approved
 
 BB: Using well established coding standards makes interaction
+
 OM: Switching does incur a moment in history where 'everything changed'.
 
 # Info: Requirements
