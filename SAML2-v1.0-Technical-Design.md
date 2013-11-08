@@ -12,7 +12,7 @@ BB: Using well established coding standards makes interaction
 
 OM: Switching does incur a moment in history where 'everything changed'.
 
-# Info: Requirements
+# Requirements
 
 OM:
 - Relatively low-level classes to parse and generate the XML. Something
@@ -28,6 +28,8 @@ BB:
 
 # Subclassing IdP or SP objects
 Proposed by: OM
+
+Resolution: Rejected
 
 OM:
 ```php
@@ -54,6 +56,8 @@ Also it's way too easy to break LSP with such high level classes. I'd much rathe
 
 # Should mirror the SAML2 spec
 Proposed by: OM
+
+Resolution: Approved
 
 OM: Creating an Assertion with attributes with a different NameIDFormat should be possible.
 
@@ -96,6 +100,8 @@ AttributeConsumingService::create(
 
 # Favor Exceptions over assertions
 Proposed by: BB
+
+Resolution: Approved
 
 BB: When something unexpected happens on production (like a method is given an array where it expected a string) we want to know. The overhead is negligible.
 
