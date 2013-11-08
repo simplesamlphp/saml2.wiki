@@ -97,6 +97,11 @@ AttributeConsumingService::create(
         ServiceDescriptionCollection::create(array(ServiceDescription::create(LANG::ENGLISH, 'Consume attributes')))
     );
 ```
+You could even have a Builder that trades IDE autocompletion over convenience, but at least the underlying model would have type checking.
+Nice thing here too is that you emulate the XML nesting, so you won't be tempted to write one large swath of code, you'll hit a point pretty soon where
+you hit your limit on the number of indents you can live with and be forced to extract part of this building to another method.
+
+Actually OpenSAML goes even further and has the creation done by injected factories so you can inject your own factory at any point and have it create a "MyCustom\RequestedAttribute" instead of a 'normal' one. That was very helpful in testing the signature validation vulnerability (being able to trick it to add assertions in an assertion with extensions). But very boilerplate heavy though.
 
 # Favor Exceptions over assertions
 Proposed by: BB
