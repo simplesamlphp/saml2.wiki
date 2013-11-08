@@ -13,6 +13,7 @@ SURFnet:
 - Ideally: a large amount of configuration freedom (preferably using Dependency Injection or a similar technique).
 
 # Subclassing IdP or SP objects
+Proposed by: UNINETT
 
 ```php
     // Class implementation
@@ -31,6 +32,11 @@ SURFnet:
     $idp = new MyIdP();
     $idp->processMessage();
 ```
+
+# Should mirror the SAML2 spec
+Proposed by: Olav Morken, UNINETT
+
+Creating an Assertion with attributes with a different NameIDFormat should be possible.
 
 # Rewrite
 Proposed by: Olav Morken, UNINETT
