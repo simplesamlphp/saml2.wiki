@@ -61,10 +61,36 @@ PM: Not really a requirement for us, as most SAML2 software doesn't support this
 
 BB: Not a requirement, but no impediment either.
 
-# Rewrite
+# API
 Proposed by: OM
 
+OM: ```php
+    $acs = new ...AttributeConsumingService();
+    $acs->index = 0;
+    $acs->ServiceName['en'] = 'testSP';
+    $acs->ServiceDescription['en'] = 'A SP used to test stuff.';
 
+    $eppn = new ...RequestedAttribute();
+    $eppn->Name = 'urn:oid:1.3.6.1.4.1.5923.1.1.1.6';
+    $eppn->NameFormat = 'urn:oasis:names:tc:SAML:2.0:attrname-format:uri';
+    $eppn->isRequired = true;
+    $acs->RequestedAttribute[] = $eppn;
+```
+
+BB: ```php
+AttributeConsumingService::create(
+    ServiceNameCollection::create(array(ServiceName::create(Lang::ENGLISH, 'Name'))),
+    RequestedAttributeCollection::create(array(
+        RequestedAttribute::create('urn:oid:1.3.6.1.4.1.5923.1.1.1.6')
+            ->betterKnownAs('EduPersonPrincipalName')
+            ->useNameFormat(Constants::NAMEFORMAT_URI)
+            ->require()
+        ))
+    )
+    ->setServiceDescriptions(
+        ServiceDescriptionCollection::create(array(ServiceDescription::create(LANG::ENGLISH, 'Consume attributes')))
+    );
+```
 
 # Favor Exceptions over assertions
 Proposed by: BB
