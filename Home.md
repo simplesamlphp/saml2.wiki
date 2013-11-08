@@ -1,0 +1,1 @@
+Welcome to the saml2 wiki!
