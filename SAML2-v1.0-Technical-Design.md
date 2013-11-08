@@ -64,7 +64,8 @@ BB: Not a requirement, but no impediment either.
 # API
 Proposed by: OM
 
-OM: ```php
+OM: 
+```php
     $acs = new ...AttributeConsumingService();
     $acs->index = 0;
     $acs->ServiceName['en'] = 'testSP';
@@ -77,7 +78,8 @@ OM: ```php
     $acs->RequestedAttribute[] = $eppn;
 ```
 
-BB: ```php
+BB: 
+```php
 AttributeConsumingService::create(
     ServiceNameCollection::create(array(ServiceName::create(Lang::ENGLISH, 'Name'))),
     RequestedAttributeCollection::create(array(
