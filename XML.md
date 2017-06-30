@@ -14,11 +14,11 @@ with the final XML.
 under classes in SAML2_XML. At that time I had started to see the 
 problems with the original code, and I wanted code that basically 
 allowed me to load metadata from several sources and writing it back 
-out again without loosing information.
+out again without losing information.
 
-### Loosing information during parsing serialisation
+### Losing information during parsing serialisation
 
-> [You loose information because] the SAML2_Assertion class (and others there) are not complete. They cannot represent stuff that hasn't been added. (For example the 
+> [You lose information because] the SAML2_Assertion class (and others there) are not complete. They cannot represent stuff that hasn't been added. (For example the 
 assertion with attributes with different NameFormats).
 
 > [During parsing and serialisation namespaces and comments can be ignored. The XML] should however have the same meaning when parsed again. (Possibly by a different parser.) Consider a proxy where you just grab the AttributeStatement from one assertion and insert into a new assertion.
